@@ -48,4 +48,9 @@ plot_dendrogram_mixing(
 
 ## Value
 
-A base R plot.
+A ggplot object.
+
+## Details
+
+The horizontal axis is cumulative merge cost, starting at zero for the
+input measure. Individual merge costs are stored in `dmm$hc$height`.

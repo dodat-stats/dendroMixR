@@ -65,9 +65,17 @@ str(dmm_toy, max.level = 1)
 ```
 
 `dmm_toy$hc$height` gives the dissimilarity at which each merge
-happened. Because atoms 1-2, 3-4, and 5-6 are near-duplicates, we expect
-the first few merges to happen at a much smaller height than the later
-ones that join genuinely distinct components:
+happened. These are individual merge costs, following the convention of
+R’s `hclust`. The horizontal axis in
+[`plot_dendrogram_mixing()`](https://dodat-stats.github.io/dendroMixR/reference/plot_dendrogram_mixing.md)
+instead shows their cumulative sum, starting at zero for the input
+measure. Gaussian location-scale merge costs can decrease at successive
+steps; their cumulative sum remains nondecreasing. Use
+`cutree(dmm$hc, k = ...)` for a specified number of groups; cutting by
+`h` requires monotone individual heights. Because atoms 1-2, 3-4, and
+5-6 are near-duplicates, we expect the first few merges to happen at a
+much smaller height than the later ones that join genuinely distinct
+components:
 
 ``` r
 
@@ -263,7 +271,7 @@ structures and fit an overfitted $`k=8`$ Gaussian mixture with `mclust`:
 ``` r
 
 library(mclust)
-#> Package 'mclust' version 6.1.3
+#> Package 'mclust' version 6.1.4
 #> Type 'citation("mclust")' for citing this R package in publications.
 
 n <- 1500
@@ -397,13 +405,13 @@ in a follow-up vignette on model selection.
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.4 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -418,23 +426,23 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] mclust_6.1.3          ggplot2_4.0.3         dendroMixR_0.0.0.9000
+#> [1] mclust_6.1.4          ggplot2_4.0.5         dendroMixR_0.0.0.9000
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] gtable_0.3.6        jsonlite_2.0.0      compiler_4.6.1     
-#>  [4] Rcpp_1.1.2          stringr_1.6.0       cluster_2.1.8.2    
-#>  [7] jquerylib_0.1.4     systemfonts_1.3.2   scales_1.4.0       
-#> [10] textshaping_1.0.5   yaml_2.3.12         fastmap_1.2.0      
-#> [13] R6_2.6.1            labeling_0.4.3      curl_7.1.0         
-#> [16] knitr_1.51          MASS_7.3-65         Rtsne_0.17         
-#> [19] desc_1.4.3          bslib_0.11.0        RColorBrewer_1.1-3 
-#> [22] rlang_1.3.0         V8_8.2.0            stringi_1.8.7      
-#> [25] cachem_1.1.0        xfun_0.60           fs_2.1.0           
-#> [28] sass_0.4.10         S7_0.2.2            otel_0.2.0         
+#>  [1] gtable_0.3.6        jsonlite_2.0.0      compiler_4.6.2     
+#>  [4] Rcpp_1.1.2          stringr_1.6.0       cluster_2.1.8.3    
+#>  [7] jquerylib_0.1.4     systemfonts_1.3.6   scales_1.4.0       
+#> [10] textshaping_1.1.0   yaml_2.3.12         fastmap_1.2.0      
+#> [13] R6_2.6.1            labeling_0.4.3      curl_8.3.0         
+#> [16] knitr_1.52          MASS_7.3-66         Rtsne_0.17         
+#> [19] desc_1.4.3          bslib_0.12.0        RColorBrewer_1.1-3 
+#> [22] rlang_1.3.0         V8_8.3.0            stringi_1.8.9      
+#> [25] cachem_1.1.0        xfun_0.64           fs_2.1.0           
+#> [28] sass_0.5.0          S7_1.0.1            otel_0.3.0         
 #> [31] cli_3.6.6           magrittr_2.0.5      pkgdown_2.2.1      
-#> [34] withr_3.0.3         digest_0.6.39       grid_4.6.1         
-#> [37] lifecycle_1.0.5     randomcoloR_1.1.0.1 vctrs_0.7.3        
+#> [34] withr_3.0.3         digest_0.6.39       grid_4.6.2         
+#> [37] lifecycle_1.0.5     randomcoloR_1.1.0.1 vctrs_0.7.4        
 #> [40] evaluate_1.0.5      glue_1.8.1          farver_2.1.2       
-#> [43] ragg_1.5.2          colorspace_2.1-3    rmarkdown_2.31     
-#> [46] tools_4.6.1         htmltools_0.5.9
+#> [43] ragg_1.6.0          colorspace_2.1-4    rmarkdown_2.32     
+#> [46] tools_4.6.2         htmltools_0.5.9
 ```
