@@ -7,7 +7,9 @@
 #' @param palette Vector of colors.
 #' @param show_legend Show colors associated with each step in the dendrogram.
 #' @param main Title name
-#' @return A base R plot.
+#' @details The horizontal axis is cumulative merge cost, starting at zero for
+#'   the input measure. Individual merge costs are stored in `dmm$hc$height`.
+#' @return A ggplot object.
 #' @export
 plot_dendrogram_mixing <- function(dmm, dim = 1,
                                       point_size = 3,
@@ -16,7 +18,15 @@ plot_dendrogram_mixing <- function(dmm, dim = 1,
                                       show_legend = FALSE,
                                       main = NULL
 ) {
-     stopifnot(dim >= 1)
+     if (!is.list(dmm) || !is.list(dmm$Gs) || length(dmm$Gs) < 2L ||
+         !inherits(dmm$hc, "hclust")) {
+          stop("'dmm' must be an object returned by dendrogram_mixing().", call. = FALSE)
+     }
+     n_dimensions <- ncol(as.matrix(dmm$Gs[[1]]$thetas))
+     if (!is.numeric(dim) || is.complex(dim) || length(dim) != 1L ||
+         !is.finite(dim) || dim != floor(dim) || dim < 1 || dim > n_dimensions) {
+          stop("'dim' must be a single integer indexing a dimension of the component means.", call. = FALSE)
+     }
      if (!requireNamespace("ggplot2", quietly = TRUE)) {
           stop("Package 'ggplot2' is required for this function. Install it with install.packages('ggplot2').")
      }
@@ -27,7 +37,7 @@ plot_dendrogram_mixing <- function(dmm, dim = 1,
      K_bar      <- length(Gs)
 
      # cumulative x positions
-     heights_cumsum <- cumsum(c(0, heights)[-(K_bar + 1)])
+     heights_cumsum <- c(0, cumsum(heights))
 
      # collect theta matrices
      # `as.matrix()` already yields the correct (atoms x dim) orientation at
@@ -135,7 +145,7 @@ plot_dendrogram_mixing <- function(dmm, dim = 1,
                color = "white", size = max(2, point_size * 0.9)
           ) +
           ggplot2::scale_color_manual(values = palette) +
-          ggplot2::labs(x = "Heights", y = paste0("theta[", dim, "]"),
+          ggplot2::labs(x = "Cumulative merge cost", y = paste0("theta[", dim, "]"),
                title = main,
                color = NULL) +
           ggplot2::coord_cartesian(ylim = y_rng, expand = TRUE) +

@@ -7,17 +7,36 @@
 dendrogram_mixing(ps, thetas, sigmas = NULL)
 }
 \arguments{
-\item{ps}{A numeric vector of mixture weights.}
+\item{ps}{A finite numeric vector of at least two strictly positive mixture
+weights summing to one. Sums within \code{1e-8} of one are normalized to remove
+rounding error. Remove zero-weight components before calling this function.}
 
-\item{thetas}{A numeric matrix (or list) of component means.}
+\item{thetas}{Finite component means: a numeric vector for one-dimensional
+data, a numeric matrix with one row per component, or a list of numeric
+vectors of equal length (one vector per component).}
 
-\item{sigmas}{Optional: a list or vector of variances/covariances.}
+\item{sigmas}{Optional component variances/covariances. For one-dimensional
+data, supply a positive numeric vector or a list of positive scalars or
+1-by-1 matrices. For multivariate data, supply a list of symmetric positive
+definite numeric matrices of the same dimension as the means. Matrices
+symmetric to relative tolerance \code{1e-8} are explicitly symmetrized.}
 }
 \value{
 A list containing hierarchical clustering results (\code{hc}),
-intermediate mixing measures (\code{Gs}), and merge history.
+intermediate mixing measures (\code{Gs}), and merge history (\code{merge_pair}).
+\code{hc$height} contains the individual merge costs in merge order, as in
+\code{\link[stats:hclust]{stats::hclust()}}. \code{Gs[[1]]} is the input measure and \code{Gs[[s + 1]]} is the
+measure after \code{s} merges. Its cumulative merge cost is
+\code{sum(hc$height[seq_len(s)])}, with zero cost at the input level.
 }
 \description{
 This function performs dendrogram-based hierarchical clustering
 for mixture model parameters.
+}
+\details{
+Gaussian location-scale merge costs can decrease between successive
+merges. Consequently, \code{stats::cutree(hc, k = ...)} can be used to obtain a
+partition, but \code{stats::cutree(hc, h = ...)} requires monotone heights and
+may fail. \code{\link[=plot_dendrogram_mixing]{plot_dendrogram_mixing()}} displays cumulative merge costs,
+which are nondecreasing, rather than the individual costs in \code{hc$height}.
 }

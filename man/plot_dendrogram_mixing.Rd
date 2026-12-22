@@ -30,8 +30,12 @@ plot_dendrogram_mixing(
 \item{main}{Title name}
 }
 \value{
-A base R plot.
+A ggplot object.
 }
 \description{
 Plot dendrogram of mixing measures
+}
+\details{
+The horizontal axis is cumulative merge cost, starting at zero for
+the input measure. Individual merge costs are stored in \code{dmm$hc$height}.
 }

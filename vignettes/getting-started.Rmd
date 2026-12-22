@@ -71,6 +71,12 @@ str(dmm_toy, max.level = 1)
 ```
 
 `dmm_toy$hc$height` gives the dissimilarity at which each merge happened.
+These are individual merge costs, following the convention of R's `hclust`.
+The horizontal axis in `plot_dendrogram_mixing()` instead shows their
+cumulative sum, starting at zero for the input measure. Gaussian
+location-scale merge costs can decrease at successive steps; their cumulative
+sum remains nondecreasing. Use `cutree(dmm$hc, k = ...)` for a specified number
+of groups; cutting by `h` requires monotone individual heights.
 Because atoms 1-2, 3-4, and 5-6 are near-duplicates, we expect the first
 few merges to happen at a much smaller height than the later ones that
 join genuinely distinct components:

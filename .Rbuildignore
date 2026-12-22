@@ -7,3 +7,4 @@
 ^paper$
 ^code_reproduce_paper$
 ^test$
+^\.github$
